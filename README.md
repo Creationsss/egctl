@@ -23,6 +23,19 @@ Or build from source:
 cargo install --path .
 ```
 
+### Nix
+
+```
+nix run github:Creationsss/egctl -- info
+```
+
+On NixOS, add the flake as an input and install the package and its udev rules:
+
+```nix
+environment.systemPackages = [ inputs.egctl.packages.${pkgs.stdenv.hostPlatform.system}.default ];
+services.udev.packages = [ inputs.egctl.packages.${pkgs.stdenv.hostPlatform.system}.default ];
+
+```
 ## Setup
 
 Install udev rules for non-root access:
