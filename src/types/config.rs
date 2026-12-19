@@ -197,21 +197,21 @@ impl MouseConfig {
 		buf[OFF_FORCE_MAX_FPS] = self.force_max_fps as u8;
 		buf[OFF_CPI_LEVELS] = self.cpi_levels;
 
-		for i in 0..CPI_COUNT {
+		for (i, cpi) in self.cpis.iter().enumerate().take(CPI_COUNT) {
 			let base = OFF_CPIS + i * CPI_STRUCT_SIZE;
-			buf[base] = self.cpis[i].xy_split as u8;
-			let x = self.cpis[i].x.to_le_bytes();
-			let y = self.cpis[i].y.to_le_bytes();
+			buf[base] = cpi.xy_split as u8;
+			let x = cpi.x.to_le_bytes();
+			let y = cpi.y.to_le_bytes();
 			buf[base + 1] = x[0];
 			buf[base + 2] = x[1];
 			buf[base + 3] = y[0];
 			buf[base + 4] = y[1];
 		}
 
-		for i in 0..BUTTON_COUNT {
+		for (i, button) in self.buttons.iter().enumerate().take(BUTTON_COUNT) {
 			let base = OFF_BUTTONS + i * BUTTON_STRUCT_SIZE;
-			buf[base] = self.buttons[i].spdt.to_byte(self.buttons[i].multiclick);
-			let (type_byte, value_bytes) = self.buttons[i].mapping.to_bytes();
+			buf[base] = button.spdt.to_byte(button.multiclick);
+			let (type_byte, value_bytes) = button.mapping.to_bytes();
 			buf[base + 1] = type_byte as u8;
 			buf[base + 2..base + 7].copy_from_slice(&value_bytes);
 		}
